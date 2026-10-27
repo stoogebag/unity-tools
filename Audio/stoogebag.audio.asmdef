@@ -1,0 +1,24 @@
+{
+    "name": "stoogebag.audio",
+    "rootNamespace": "",
+    "references": [
+        "FMODUnity",
+        "UniRx",
+        "UniTask",
+        "Unity.Addressables",
+        "stoogebag",
+        "UniTask.DOTween",
+        "DOTween.Modules"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "FMOD"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

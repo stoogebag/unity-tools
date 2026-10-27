@@ -3,7 +3,6 @@
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using stoogebag.Extensions;
 using UnityEngine;
 
@@ -67,12 +66,10 @@ namespace stoogebag.UITools.Windows
                     ? transform.DOLocalMove(_offScreenPos, time).SetEase(ease)
                     : transform.DOMove(_offScreenPos, time).SetEase(ease);
                     await tween.AsyncWaitForCompletion();
-                gameObject.SetActive(false);
                 ResetPosition();
             }
             else
             {
-                gameObject.SetActive(false);
                 ResetPosition();
             }
 

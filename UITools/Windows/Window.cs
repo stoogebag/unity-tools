@@ -1,10 +1,8 @@
-#if ODIN_INSPECTOR
 #if UNITASK
 using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
 using stoogebag.Extensions;
 using UniRx;
 using UniRx.Triggers;
@@ -99,8 +97,10 @@ namespace stoogebag.UITools.Windows
                 }
                 return;
             }
+            
 
             await UniTask.WhenAll(Animations.Select(async t => await t.Activate()));
+            
             if (gen == _stateGeneration)
             {
                 Active = ActiveState.Active;
@@ -118,7 +118,6 @@ namespace stoogebag.UITools.Windows
 
         public void DeactivateImmediate()
         {
-            if (Active == ActiveState.Inactive) return;
             _stateGeneration++;
             Active = ActiveState.Inactive;
             if(gameObject != null) gameObject.SetActive(false);
@@ -132,7 +131,7 @@ namespace stoogebag.UITools.Windows
 
             var gen = ++_stateGeneration;
 
-            if (rememberSelectedOnReactivate) // Just store the global selection directly
+            if (rememberSelectedOnReactivate && UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject != null) // Just store the global selection directly
                 _lastSelected = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject?.GetComponent<Selectable>();
             
             if (isModal)
@@ -328,5 +327,4 @@ namespace stoogebag.UITools.Windows
     }
 }
 
-#endif
 #endif

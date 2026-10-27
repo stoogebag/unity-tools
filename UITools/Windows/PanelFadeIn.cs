@@ -5,7 +5,6 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
-using Sirenix.OdinInspector;
 using stoogebag.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
@@ -68,7 +67,6 @@ namespace stoogebag.UITools.Windows
                 await currentTween.AsyncWaitForCompletion();
                 if (currentTween.IsComplete())
                 {
-                    gameObject.SetActive(false);
                     ResetColor();
 
                     return true;
@@ -78,7 +76,6 @@ namespace stoogebag.UITools.Windows
             }
             else
             {
-                gameObject.SetActive(false);
                 ResetColor();
                 return true;
             }

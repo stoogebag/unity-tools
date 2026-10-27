@@ -6,7 +6,6 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
-using Sirenix.OdinInspector; 
 using stoogebag.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
@@ -88,7 +87,6 @@ namespace stoogebag.UITools.Windows
             if (currentTween.IsComplete())
             {
                 currentTween.Kill();
-                gameObject.SetActive(false);
                 return true;
             }
 

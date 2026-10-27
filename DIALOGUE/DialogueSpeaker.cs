@@ -1,15 +1,15 @@
 ﻿
 
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
 using stoogebag.Extensions;
 using UnityEngine;
 
 public class DialogueSpeaker : MonoBehaviour
 {
     public string Name;
-    
-    //todo sprite, or something
+
+    public Sprite Portrait;
+
     public async UniTask Play(DialogueLine dialogueLine)
     {
         await AudioSource.PlayOneShotAsync(dialogueLine.Clip);

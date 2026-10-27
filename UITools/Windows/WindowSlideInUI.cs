@@ -46,9 +46,7 @@ namespace stoogebag.UITools.Windows
             var rect = GetComponent<RectTransform>();
             rect.anchoredPosition = _offScreenPos;
         
-        
             await rect.DOAnchorPos3D(_originalPos, inTime, true).SetEase(ease).AsyncWaitForCompletion();
-
             return true; 
         }
 
@@ -58,12 +56,10 @@ namespace stoogebag.UITools.Windows
             {
                 var rect = GetComponent<RectTransform>();
                 await rect.DOAnchorPos3D(_offScreenPos, outTime).SetEase(ease).AsyncWaitForCompletion();
-                gameObject.SetActive(false);
                 ResetPosition();
             }
             else
             {
-                gameObject.SetActive(false);
                 ResetPosition();
             }
 
