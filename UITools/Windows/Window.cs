@@ -27,7 +27,7 @@ namespace stoogebag.UITools.Windows
         
         private IWindowAnimation[] _anims;
 
-        [SerializeField] bool isModal = false;
+        [SerializeField] public bool isModal = false;
         [SerializeField] bool closeOnClickOutside = false;
 
 
