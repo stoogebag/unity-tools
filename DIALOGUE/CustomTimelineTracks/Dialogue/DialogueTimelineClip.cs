@@ -28,11 +28,6 @@ public class DialogueTimelineClip : PlayableAsset, ITimelineClipAsset, IHoldPoin
         var behaviour = playable.GetBehaviour();
 
         behaviour.Speaker = template.speaker.Resolve(graph.GetResolver());
-        if (behaviour.Speaker == null && !string.IsNullOrEmpty(template.dialogueLine))
-        {
-            Debug.LogWarning($"DialogueTimelineClip: no speaker resolved for line \"{template.dialogueLine}\".", owner);
-        }
-
         return playable;
     }
 }

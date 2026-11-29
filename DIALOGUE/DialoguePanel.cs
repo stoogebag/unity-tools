@@ -100,7 +100,7 @@ public class DialoguePanel : Window, IInitializes
 
         var line = dialogue.Line;
 
-        if (line.Clip != null && audioSource != null)
+        if (dialogue.AudioOutput == DialogueAudioOutput.Window && line.Clip != null && audioSource != null)
             audioSource.PlayOneShot(line.Clip);
 
         if (labelTypewriter != null)

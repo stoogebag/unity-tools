@@ -41,7 +41,7 @@ public class TimelineDialoguePresenter : MonoBehaviour
             return;
         }
 
-        window.Show(behaviour.Line).Forget();
+        window.Show(behaviour.Line, behaviour.AudioOutput == DialogueAudioOutput.Window).Forget();
     }
 
     private void OnEnded(DialogueTimelineBehaviour behaviour)

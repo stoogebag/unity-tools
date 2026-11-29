@@ -1,0 +1,12 @@
+{
+    "name": "stoogebag.cutsceneauthoring",
+    "rootNamespace": "stoogebag.Cutscenes",
+    "references": [
+        "stoogebag",
+        "stoogebag.Timeline",
+        "Unity.Timeline",
+        "Unity.Cinemachine",
+        "Unity.TextMeshPro"
+    ],
+    "autoReferenced": true
+}

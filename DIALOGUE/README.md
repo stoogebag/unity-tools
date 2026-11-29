@@ -34,6 +34,15 @@ Presence is the toggle: empty `Text` = no subtitle, null `Clip` = silent, null `
 
 ## Drivers
 
+### Timeline audio output
+
+Each dialogue clip has `Template > Audio Output`:
+
+- **Window** (default, including existing clips): the presenter plays VO through the dialogue window's assigned AudioSource. A speaker is optional; unnamed narration is allowed. Configure the window source as 2D for non-positional cutscene audio.
+- **Speaker**: the Timeline behaviour plays VO once through the resolved `DialogueSpeaker.AudioSource`. Its spatial blend, position, rolloff, mixer, and volume are used as authored. This works without a subtitle presenter. When a presenter is present, it still displays the same line but does not also play the audio.
+
+Speaker mode requires a speaker and its AudioSource. Missing either reports an error and does not fall back to Window. An empty recording stays silent. This choice is per Timeline clip; sequence and bark playback retain their existing behavior.
+
 - **`SceneTimeline`** — **[built]** — a timeline; dialogue lines ride on a `DialogueTimelineTrack`.
 - **`DialogueSequencePlayer`** — **[built]** — a plain sequence, no timeline. Barks/narration/examinable.
 - **VIDE** — **[built]** — branching conversations, via `DialogueTrigger` + `DialogueUIContainer`.

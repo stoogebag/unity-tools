@@ -7,6 +7,12 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
 
+public enum DialogueAudioOutput
+{
+    Window = 0,
+    Speaker = 1
+}
+
 [Serializable]
 public class DialogueTimelineBehaviour : PlayableBehaviour
 {
@@ -19,6 +25,7 @@ public class DialogueTimelineBehaviour : PlayableBehaviour
     public string dialogueLine;
 
     public bool PauseTimeline = true;
+    public DialogueAudioOutput AudioOutput = DialogueAudioOutput.Window;
 
     [SerializeField]
     [Recordable(maxLengthSeconds: 30, transcribeIntoField: nameof(dialogueLine))]
@@ -45,6 +52,13 @@ public class DialogueTimelineBehaviour : PlayableBehaviour
     {
         if (!clipPlayed && info.weight > 0f)
         {
+            if (AudioOutput == DialogueAudioOutput.Speaker)
+            {
+                if (Speaker == null || Speaker.AudioSource == null)
+                    Debug.LogError($"Dialogue '{dialogueLine}' uses Speaker audio but has no assigned speaker AudioSource.", director);
+                else if (Clip != null)
+                    Speaker.AudioSource.PlayOneShot(Clip);
+            }
             DialogueTriggered?.Invoke(this);
             clipPlayed = true;
         }

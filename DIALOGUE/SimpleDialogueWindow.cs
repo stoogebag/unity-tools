@@ -56,7 +56,7 @@ public class SimpleDialogueWindow : Window, ITypewriterProgress
         _wasTyping = typing;
     }
 
-    public async UniTask Show(DialogueLine line)
+    public async UniTask Show(DialogueLine line, bool playAudio = true)
     {
         _wasTyping = false;
         _revealFinishedAt = float.NegativeInfinity;
@@ -78,7 +78,7 @@ public class SimpleDialogueWindow : Window, ITypewriterProgress
             portrait.enabled = sprite != null;
         }
 
-        if (line.Clip != null && audioSource != null)
+        if (playAudio && line.Clip != null && audioSource != null)
         {
             audioSource.PlayOneShot(line.Clip);
         }

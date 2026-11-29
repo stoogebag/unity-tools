@@ -1,0 +1,14 @@
+{
+    "name": "stoogebag.cutsceneauthoring.tests",
+    "rootNamespace": "stoogebag.Cutscenes.Testing",
+    "references": [
+        "stoogebag.cutsceneauthoring",
+        "stoogebag",
+        "stoogebag.Timeline",
+        "stoogebag.dialogue",
+        "Unity.Timeline",
+        "Unity.Cinemachine",
+        "UniRx"
+    ],
+    "autoReferenced": true
+}
